@@ -26,6 +26,7 @@ def search_films_by_genre(genre: str, limit: int = 5):
     }
 
     url = f"{BASE_URL}?{urlencode(params)}"
+    print(url)
     response = requests.get(url, headers=headers)
     response.raise_for_status()
     data = response.json()

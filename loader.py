@@ -6,7 +6,8 @@ import os
 import requests
 from pprint import pprint
 from api import search_films_by_genre, search_films_by_title, format_film_md
-from database import init_db, add_search_history, get_user_history
+from database import add_request, get_history
+from datetime import datetime
 
 
 load_dotenv()
@@ -21,7 +22,6 @@ user_inputs = {}
 # user_genres = {}
 # count = 0
 user_films = {}
-init_db()
 
 
 @bot.message_handler(commands=['start'])
@@ -42,31 +42,27 @@ def search_answer(callback_query):
 
 @bot.callback_query_handler(func=lambda callback_query: callback_query.data == "btn2")
 def search_answer2(callback_query):
+    user_id = callback_query.from_user.id
+    print(user_id)
     chat_id = callback_query.message.chat.id
-    history = get_user_history(chat_id, limit=3)
-    if not history:
-        bot.send_message(chat_id, "История поиска пуста.")
-        return
-
-    for record in history:
-        text = (f"🕒 <b>Дата:</b> {record['timestamp']}\n"
-                f"🔍 <b>Запрос:</b> {record['query']}\n"
-                f"🎯 <b>Жанр:</b> {record['genre']}\n"
-                f"📊 <b>Найдено фильмов:</b> {record['count']}\n\n")
-
-        media_group = []
-        for movie_text in record['result_text']:
-            bot.send_message(chat_id, movie_text)
-
-        bot.send_message(chat_id, text, parse_mode='HTML')
-        if media_group:
-            bot.send_media_group(chat_id, media_group)
+    rows = get_history(user_id)
+    if rows:
+        history_text = '\n\n'.join([f"{date}: {req}" for req, date in rows])
+        bot.send_message(chat_id, f"Ваша история запросов:\n{history_text}")
+    else:
+        bot.send_message(chat_id, "История запросов пуста.")
 
 
 @bot.callback_query_handler(func=lambda callback_query: callback_query.data == 'btn3')
 def handle_bat3(callback_query):
     msg = bot.send_message(callback_query.message.chat.id, "Введите название для поиска:")
     bot.register_next_step_handler(msg, process_search_name, msg.message_id)
+    chat_id = callback_query.from_user.id
+    date_request = datetime.now().strftime('%Y-%m-%d %H:%M:%S')  # текущая дата и время
+    add_request(chat_id, '🔎по названию' ,date_request)
+
+
+
 
 def process_search_name(message, invite_message_id):
     name = message.text.strip()
@@ -80,6 +76,9 @@ def process_search_name(message, invite_message_id):
     bot.delete_message(chat_id, invite_message_id)
     bot.delete_message(chat_id, message.message_id)
     bot.send_message(chat_id, f"Ищу фильмы по названию: {name} (максимум 5 результатов)...")
+
+
+
 
     try:
         films = search_films_by_title(name=user_inputs[chat_id]['name'], limit=5)
@@ -101,9 +100,10 @@ def process_search_name(message, invite_message_id):
     keyboard = make_paginator(page, len(films))
     text = format_film_md(films[page - 1])
 
-    add_search_history(chat_id, user_inputs[chat_id]['name'], len(films), genre=None, result_text=text)
+
 
     bot.send_message(chat_id, text, reply_markup=keyboard, parse_mode='HTML')
+
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith('page:'))
 def on_page_callback(call):
@@ -134,6 +134,10 @@ def handle_bat4(callback_query):
     markup_2 = get_inline_keyboard_genres()
     bot.send_message(callback_query.message.chat.id, "Выберите жанр фильма:", reply_markup=markup_2)
 
+    chat_id = callback_query.from_user.id
+    date_request = datetime.now().strftime('%Y-%m-%d %H:%M:%S')  # текущая дата и время
+    add_request(chat_id, "🔎по жанру", date_request)
+
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith("genre_"))
 def handle_genre_selection(call):
@@ -142,10 +146,11 @@ def handle_genre_selection(call):
 
     user_inputs[chat_id] = {'genre': genre.lower()}
     bot.delete_message(chat_id=chat_id, message_id=call.message.message_id)
-    bot.answer_callback_query(call.id, text=f"Вы выбрали жанр: {genre}")
+    # bot.answer_callback_query(call.id, text=f"Вы выбрали жанр: {genre}")
     bot.send_message(chat_id, f"Жанр '{genre.lower()}' сохранён.")
     msg = bot.send_message(call.message.chat.id, "Введите количество вариантов:")
     bot.register_next_step_handler(msg, process_search_input_2, msg.message_id, chat_id)
+
 
 
 def process_search_input_2(message, invite_message_id, chat_id):
@@ -180,8 +185,6 @@ def process_search_input_2(message, invite_message_id, chat_id):
     page = 1
     keyboard = make_paginator(page, len(films))
     text = format_film_md(films[page - 1])
-
-    add_search_history(chat_id, query=None, count=number, genre=str(genre), result_text=text)
 
     bot.send_message(chat_id, text, reply_markup=keyboard, parse_mode='HTML')
 

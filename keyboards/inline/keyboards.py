@@ -1,29 +1,33 @@
 from telebot import types
 
-genres_film = {
-        'Фантастика': 'Sci-Fi',
-        'Комедия': 'Comedy',
-        'Триллер': 'Thriller',
-        'Драма': 'Drama',
-        'Боевик': 'Action',
-        'Ужасы': 'Horror',
-        'Фэнтези': 'Fantasy',
-        'Детектив': 'Mystery',
-        'Мюзикл': 'Musical',
-        'Криминал': 'Crime',
-        'Документальный': 'Documentary',
-        'Семейный': 'Family',
-        'Мультфильм': 'Animation',
-        'Детский': 'Children',
-        'Мелодрама': 'Romance',
-        'Исторический': 'History',
-        'Вестерн': 'Western',
-        'Военный': 'War',
-        'Реалити-шоу': 'Reality',
-        'Музыка': 'Music',
-        'Биография': 'Biography',
-        'Новости': 'News'
-    }
+genres_film = [
+    "комедия",
+    "мультфильм",
+    "ужас",
+    "фантастика",
+    "триллер",
+    "боевик",
+    "мелодрама",
+    "детектив",
+    "приключение",
+    "фэнтези",
+    "военный",
+    "семейный",
+    "аниме",
+    "исторический",
+    "документальный",
+    "детский",
+    "криминал",
+    "биография",
+    "вестерн",
+    "нуар",
+    "спортивный",
+    "короткометражка",
+    "музыкальный",
+    "мюзикл",
+    "ток-шоу"
+]
+
 
 def get_inline_keyboard():
     markup = types.InlineKeyboardMarkup()
@@ -46,7 +50,7 @@ def get_inline_keyboard_mine():
 
 def get_inline_keyboard_genres():
     markup = types.InlineKeyboardMarkup(row_width=3)
-    buttons = [types.InlineKeyboardButton(text=genre, callback_data=f'genre_{genre}') for genre, i in genres_film.items()]
+    buttons = [types.InlineKeyboardButton(text=genre, callback_data=f'genre_{genre}') for genre in genres_film]
     rows = [buttons[i:i + 3] for i in range(0, len(buttons), 3)]
 
     for row in rows:

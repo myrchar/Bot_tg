@@ -1,9 +1,3 @@
-from .bd import (
-init_db, add_search_history, get_user_history
-)
+from .db import get_history, add_request
 
-__all__ = [
-    'init_db',
-    'add_search_history',
-    'get_user_history'
-]
+__all__ = ['get_history', 'add_request']
