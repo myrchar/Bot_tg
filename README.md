@@ -27,14 +27,14 @@ Python_BASIC_DIPLOMA/
 - database/
   - init.py
   - db.py
-- handlers
+- handlers/
   - init.py
   - start_handler
   - callback_handlers
   - search_name_handlers
   - search_genre_handlers
-- keyboards
-  - inline
+- keyboards/
+  - inline/
     - init.py
     - keyboards.py
   - init.py
