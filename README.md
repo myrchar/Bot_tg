@@ -5,6 +5,9 @@ Python_BASIC_DIPLOMA — это дипломный проект, предста�
 В проекте реализована база данных для хранения истории запросов пользователей.
 Для удобства взаимодействия с ботом применён интуитивно понятный интерфейс с помощью inline клавиатур.
 
+
+### Как пользоваться
+
 ## Описания Команд
 
 Start - Запускает бота(Активирует навигационное меню по боту)
@@ -14,46 +17,6 @@ Start - Запускает бота(Активирует навигационн�
   - 🔎по названию - Поиск по названию
   - 🔎по жанру - поиск по жанру
 - Просмотр истории - просмотр истории запросов
-
-
-# Структура проекта
-
-
-Python_BASIC_DIPLOMA/
-- api/
-  - init.py
-  - api.py
-  - movie_formatter.py
-- database/
-  - init.py
-  - db.py
-- handlers/
-  - init.py
-  - start_handler
-  - callback_handlers
-  - search_name_handlers
-  - search_genre_handlers
-- keyboards/
-  - inline/
-    - init.py
-    - keyboards.py
-  - init.py
-- cod_bod.py
-- loader.py
-- main.py
-
-# Установка
-
-1. Клонируйте репозиторий:
-    - git clone https://gitlab.skillbox.ru/igor_viktorovich/python_basic_diploma
-2. Перейдите в папку проекта:
-    - cd Python_BASIC_DIPLOMA
-3. Создайте и активируйте виртуальное окружение (рекомендуется):
-    - python -m venv venv
-    - source venv/bin/activate  # Linux/Mac
-    - venv\Scripts\activate     # Windows
-4. Установите зависимости: через файл requirements.txt
-
 
 Запрос без параметров:
 
@@ -117,4 +80,46 @@ CURL GET https://api.kinopoisk.dev/v1.4/movie?limit=2&genres.name=%D0%BA%D0%BE%D
             "alternativeName": "Nuked",
             "type": "movie",
             "typeNumber": 1
+
+
+# Структура проекта
+
+
+Python_BASIC_DIPLOMA/
+- api/
+  - init.py
+  - api.py
+  - movie_formatter.py
+- database/
+  - init.py
+  - db.py
+- handlers/
+  - init.py
+  - start_handler
+  - callback_handlers
+  - search_name_handlers
+  - search_genre_handlers
+- keyboards/
+  - inline/
+    - init.py
+    - keyboards.py
+  - init.py
+- cod_bod.py
+- loader.py
+- main.py
+
+# Установка
+
+1. Клонируйте репозиторий:
+    - git clone https://gitlab.skillbox.ru/igor_viktorovich/python_basic_diploma
+2. Перейдите в папку проекта:
+    - cd Python_BASIC_DIPLOMA
+3. Создайте и активируйте виртуальное окружение (рекомендуется):
+    - python -m venv venv
+    - source venv/bin/activate  # Linux/Mac
+    - venv\Scripts\activate     # Windows
+4. Установите зависимости: через файл requirements.txt
+
+
+
 
